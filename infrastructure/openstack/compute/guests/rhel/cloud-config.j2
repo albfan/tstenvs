@@ -8,7 +8,9 @@ rh_subscription:
 %{ if length(rh_rhsm_baseurl) > 0 }
   rhsm-baseurl: ${rh_rhsm_baseurl}
 %{ endif }
+%{ if rhel_major < "10" || rhel_minor < "1" }
   auto-attach: true
+%{ endif }
 %{ if rhel_major == "7" }
   enable-repo: [rhel-7-server-extras-rpms]
 %{ endif }

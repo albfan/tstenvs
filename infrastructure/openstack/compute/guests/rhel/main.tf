@@ -55,8 +55,9 @@ resource openstack_compute_instance_v2 this {
   flavor_name       = var.flavor_name
   key_pair          = var.keypair_name
   security_groups   = var.security_groups
-  user_data         = templatefile("${path.module}/cloud-config.j2", 
+  user_data         = templatefile("${path.module}/cloud-config.j2",
                         { rhel_major          = local.version_numbers[0],
+                          rhel_minor          = local.version_numbers[1],
                           rh_user             = var.rh_user,
                           rh_password         = var.rh_password,
                           rh_serverurl        = var.rh_serverurl,
