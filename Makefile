@@ -1,4 +1,4 @@
-VERSION ?= 0.0.12
+VERSION ?= 0.0.13
 CONTAINER_MANAGER ?= podman
 # Image URL to use all building/pushing image targets
 IMG ?= quay.io/rhqp/tstenvs:v${VERSION}
